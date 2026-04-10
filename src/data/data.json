@@ -3,6 +3,7 @@
     {
       "id": 1,
       "sport": "football",
+      "championship": "Premier League",
       "homeTeam": "Arsenal FC",
       "awayTeam": "Liverpool FC",
       "startTime": "2025-02-01T12:00:00.000Z",
@@ -13,6 +14,7 @@
     {
       "id": 2,
       "sport": "football",
+      "championship": "La Liga",
       "homeTeam": "Real Madrid",
       "awayTeam": "Barcelona",
       "startTime": "2025-02-01T14:00:00.000Z",
@@ -23,6 +25,7 @@
     {
       "id": 3,
       "sport": "cricket",
+      "championship": "ICC World Cup",
       "homeTeam": "India",
       "awayTeam": "Australia",
       "startTime": "2025-02-02T04:00:00.000Z",
@@ -33,6 +36,7 @@
     {
       "id": 4,
       "sport": "cricket",
+      "championship": "ICC World Cup",
       "homeTeam": "England",
       "awayTeam": "Pakistan",
       "startTime": "2025-02-03T05:00:00.000Z",
@@ -43,6 +47,7 @@
     {
       "id": 5,
       "sport": "basketball",
+      "championship": "NBA",
       "homeTeam": "LA Lakers",
       "awayTeam": "Boston Celtics",
       "startTime": "2025-02-01T18:00:00.000Z",
@@ -53,6 +58,7 @@
     {
       "id": 6,
       "sport": "football",
+      "championship": "Serie A",
       "homeTeam": "AC Milan",
       "awayTeam": "Inter Milan",
       "startTime": "2025-02-04T18:00:00.000Z",
@@ -63,6 +69,7 @@
     {
       "id": 7,
       "sport": "cricket",
+      "championship": "ICC World Cup",
       "homeTeam": "South Africa",
       "awayTeam": "New Zealand",
       "startTime": "2025-02-05T04:00:00.000Z",
@@ -73,6 +80,7 @@
     {
       "id": 8,
       "sport": "football",
+      "championship": "Premier League",
       "homeTeam": "Manchester City",
       "awayTeam": "Chelsea",
       "startTime": "2025-02-06T18:00:00.000Z",
@@ -83,6 +91,7 @@
     {
       "id": 9,
       "sport": "football",
+      "championship": "Bundesliga",
       "homeTeam": "Bayern Munich",
       "awayTeam": "Borussia Dortmund",
       "startTime": "2025-02-07T18:00:00.000Z",
@@ -93,6 +102,7 @@
     {
       "id": 10,
       "sport": "football",
+      "championship": "Ligue 1",
       "homeTeam": "PSG",
       "awayTeam": "Monaco",
       "startTime": "2025-02-08T18:00:00.000Z",
@@ -103,6 +113,7 @@
     {
       "id": 11,
       "sport": "cricket",
+      "championship": "ICC World Cup",
       "homeTeam": "Sri Lanka",
       "awayTeam": "Bangladesh",
       "startTime": "2025-02-06T04:00:00.000Z",
@@ -113,6 +124,7 @@
     {
       "id": 12,
       "sport": "cricket",
+      "championship": "ICC World Cup",
       "homeTeam": "West Indies",
       "awayTeam": "Afghanistan",
       "startTime": "2025-02-07T04:00:00.000Z",
@@ -123,6 +135,7 @@
     {
       "id": 13,
       "sport": "cricket",
+      "championship": "ICC World Cup",
       "homeTeam": "Ireland",
       "awayTeam": "Zimbabwe",
       "startTime": "2025-02-08T04:00:00.000Z",
@@ -133,6 +146,7 @@
     {
       "id": 14,
       "sport": "basketball",
+      "championship": "NBA",
       "homeTeam": "Chicago Bulls",
       "awayTeam": "Miami Heat",
       "startTime": "2025-02-06T22:00:00.000Z",
@@ -143,6 +157,7 @@
     {
       "id": 15,
       "sport": "basketball",
+      "championship": "NBA",
       "homeTeam": "Golden State Warriors",
       "awayTeam": "Phoenix Suns",
       "startTime": "2025-02-07T22:00:00.000Z",
@@ -153,6 +168,7 @@
     {
       "id": 16,
       "sport": "basketball",
+      "championship": "NBA",
       "homeTeam": "Milwaukee Bucks",
       "awayTeam": "Philadelphia 76ers",
       "startTime": "2025-02-08T22:00:00.000Z",
@@ -163,6 +179,7 @@
     {
       "id": 17,
       "sport": "football",
+      "championship": "La Liga",
       "homeTeam": "Atletico Madrid",
       "awayTeam": "Sevilla",
       "startTime": "2025-02-09T18:00:00.000Z",
@@ -173,6 +190,7 @@
     {
       "id": 18,
       "sport": "cricket",
+      "championship": "ICC World Cup",
       "homeTeam": "Nepal",
       "awayTeam": "Netherlands",
       "startTime": "2025-02-09T04:00:00.000Z",

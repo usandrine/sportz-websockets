@@ -4,9 +4,7 @@ import {createMatchSchema, listMatchesQuerySchema} from "../validation/matches.j
 import {matches} from "../db/schema.js";
 import {db} from "../db/db.js";
 import {getMatchStatus} from "../utils/match-status.js";
-import {desc} from "drizzle-orm";
-
-import { eq } from 'drizzle-orm';
+import {desc, eq, and} from "drizzle-orm";
 import { matchIdParamSchema, updateScoreSchema } from '../validation/matches.js';
 import { formatZodError } from '../utils/format-zod-error.js';
 import { syncMatchStatus, MATCH_STATUS } from '../utils/match-status.js';
@@ -23,17 +21,76 @@ matchRouter.get('/', async (req, res) => {
     }
 
     const limit = Math.min(parsed.data.limit ?? 50, MAX_LIMIT);
+    const { sport, status } = parsed.data;
 
     try {
-        const data = await db
-            .select()
-            .from(matches)
+        const conditions = [];
+        
+        // Apply sport filter
+        if (sport) {
+            conditions.push(eq(matches.sport, sport.toLowerCase()));
+        }
+        
+        // Apply status filter
+        if (status) {
+            conditions.push(eq(matches.status, status));
+        }
+        
+        let query = db.select().from(matches);
+        
+        // Combine conditions with AND if multiple filters exist
+        if (conditions.length > 0) {
+            query = query.where(conditions.length === 1 ? conditions[0] : and(...conditions));
+        }
+        
+        const data = await query
             .orderBy((desc(matches.createdAt)))
             .limit(limit)
 
         res.json({ data });
     } catch (e) {
         res.status(500).json({ error: 'Failed to list matches.' });
+    }
+})
+
+// Sync status for all matches (scheduled -> live when time comes)
+matchRouter.post('/sync-status', async (req, res) => {
+    try {
+        const allMatches = await db.select().from(matches);
+        const updated = [];
+
+        for (const match of allMatches) {
+            const computedStatus = getMatchStatus(match.startTime, match.endTime);
+            
+            if (computedStatus && match.status !== computedStatus) {
+                await db
+                    .update(matches)
+                    .set({ status: computedStatus })
+                    .where(eq(matches.id, match.id));
+                
+                updated.push({
+                    id: match.id,
+                    oldStatus: match.status,
+                    newStatus: computedStatus,
+                });
+
+                // Broadcast status change via WebSocket if available
+                if (res.app.locals.broadcastMatchUpdate) {
+                    res.app.locals.broadcastMatchUpdate({
+                        ...match,
+                        status: computedStatus,
+                    });
+                }
+            }
+        }
+
+        res.json({ 
+            message: 'Status sync complete',
+            updatedCount: updated.length,
+            updated,
+        });
+    } catch (e) {
+        res.status(500).json({ error: 'Failed to sync match statuses.' });
     }
 })
 

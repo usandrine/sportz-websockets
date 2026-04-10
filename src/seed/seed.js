@@ -114,6 +114,7 @@ async function createMatch(seedMatch) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
             sport: seedMatch.sport,
+            championship: seedMatch.championship,
             homeTeam: seedMatch.homeTeam,
             awayTeam: seedMatch.awayTeam,
             startTime,

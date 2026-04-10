@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .live-badge {
+    @apply bg-red-500 text-white text-xs font-bold px-2 py-1 rounded animate-pulse;
+  }
+
+  .scheduled-badge {
+    @apply bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded;
+  }
+
+  .finished-badge {
+    @apply bg-gray-500 text-white text-xs font-bold px-2 py-1 rounded;
+  }
+
+  .match-card {
+    @apply bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow cursor-pointer;
+  }
+
+  .nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-gray-100 dark:hover:bg-gray-700;
+  }
+
+  .nav-link-active {
+    @apply bg-primary-500 text-white hover:bg-primary-600;
+  }
+}

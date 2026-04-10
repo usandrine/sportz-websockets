@@ -10,6 +10,8 @@ export const MATCH_STATUS = {
 
 export const listMatchesQuerySchema = z.object({
   limit: z.coerce.number().int().positive().max(100).optional(),
+  sport: z.string().min(1).optional(),
+  status: z.enum(['scheduled', 'live', 'finished']).optional(),
 });
 
 export const matchIdParamSchema = z.object({
@@ -18,6 +20,7 @@ export const matchIdParamSchema = z.object({
 
 export const createMatchSchema = z.object({
   sport: z.string().min(1),
+  championship: z.string().min(1),
   homeTeam: z.string().min(1),
   awayTeam: z.string().min(1),
   startTime: z.iso.datetime(),

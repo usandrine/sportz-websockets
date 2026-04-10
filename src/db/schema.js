@@ -5,6 +5,7 @@ export const matchStatusEnum = pgEnum('match_status', ['scheduled', 'live', 'fin
 export const matches = pgTable('matches', {
   id: serial('id').primaryKey(),
   sport: text('sport').notNull(),
+  championship: text('championship').notNull().default('Unknown'),
   homeTeam: text('home_team').notNull(),
   awayTeam: text('away_team').notNull(),
   status: matchStatusEnum('status').notNull().default('scheduled'),

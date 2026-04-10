@@ -157,5 +157,9 @@ export function attachWebSocketServer(server) {
         broadcastToMatch(matchId, { type: 'commentary', data: comment });
     }
 
-    return { broadcastMatchCreated, broadcastCommentary };
+    function broadcastMatchUpdate(match) {
+        broadcastToAll(wss, { type: 'match_update', data: match });
+    }
+
+    return { broadcastMatchCreated, broadcastCommentary, broadcastMatchUpdate };
 }
