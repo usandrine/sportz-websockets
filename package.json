@@ -10,7 +10,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "demo": "node src/crud-demo.js",
-    "seed": "node src/seed/seed.js"
+    "seed": "node src/seed/seed.js",
+    "build": "echo 'No build step required'"
   },
   "keywords": [],
   "author": "",
