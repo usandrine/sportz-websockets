@@ -15,10 +15,9 @@ const HOST = process.env.HOST || '0.0.0.0';
 const app = express();
 const server = http.createServer(app);
 
-// CORS - allow frontend origin
-const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:3000';
+// CORS - allow all origins (development + production)
 app.use(cors({
-  origin: corsOrigin,
+  origin: '*',
   credentials: true,
 }));
 

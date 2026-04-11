@@ -1,14 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingRoot: '..',
   async rewrites() {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
     return [
       {
         source: '/api/:path*',
-        destination: 'http://localhost:8000/:path*',
-      },
-      {
-        source: '/ws',
-        destination: 'http://localhost:8000/ws',
+        destination: `${apiUrl}/:path*`,
       },
     ];
   },

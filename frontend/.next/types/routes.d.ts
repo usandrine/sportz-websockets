@@ -5,7 +5,7 @@ type AppRoutes = "/" | "/finished" | "/live" | "/match/[id]" | "/upcoming"
 type PageRoutes = never
 type LayoutRoutes = "/"
 type RedirectRoutes = never
-type RewriteRoutes = "/api/[[...path]]" | "/ws"
+type RewriteRoutes = "/api/[[...path]]"
 type Routes = AppRoutes | PageRoutes | LayoutRoutes | RedirectRoutes | RewriteRoutes
 
 
@@ -16,7 +16,6 @@ interface ParamMap {
   "/live": {}
   "/match/[id]": { "id": string; }
   "/upcoming": {}
-  "/ws": {}
 }
 
 
